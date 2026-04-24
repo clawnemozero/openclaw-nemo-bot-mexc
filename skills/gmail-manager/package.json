@@ -1,0 +1,45 @@
+{
+  "name": "gmail-manager",
+  "version": "1.0.0",
+  "description": "Gmail management skill for reading and sending emails with UTF-8 support for Vietnamese",
+  "author": "Nautilus (OpenClaw AI)",
+  "license": "MIT",
+  "keywords": [
+    "gmail",
+    "email",
+    "automation",
+    "utf-8",
+    "vietnamese"
+  ],
+  "scripts": {
+    "setup": "node setup.js",
+    "fetch": "node fetch.js",
+    "send": "node send.js",
+    "greeting": "node send-greeting.js"
+  },
+  "dependencies": {
+    "googleapis": "^118.0.0",
+    "yargs": "^17.7.2"
+  },
+  "capabilities": {
+    "read_emails": true,
+    "send_emails": true,
+    "utf8_support": true,
+    "vietnamese_support": true
+  },
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "setup.js",
+    "fetch.js",
+    "send.js",
+    "send-greeting.js",
+    "utils.js",
+    "package.json"
+  ],
+  "usage": {
+    "read_emails": "node fetch.js",
+    "send_email": "node send.js --to 'email@example.com' --subject 'Title' --body 'Content'",
+    "setup": "node setup.js"
+  }
+}

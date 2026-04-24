@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "updatedAt": "2026-04-19T04:06:07.117Z",
+  "entries": {
+    "memory:memory/2026-04-18.md:1:13": {
+      "key": "memory:memory/2026-04-18.md:1:13",
+      "path": "memory/2026-04-18.md",
+      "startLine": 1,
+      "endLine": 13,
+      "source": "memory",
+      "snippet": "- Khi triển khai hub game dùng MySQL, chuẩn bị file `mysql-init.sql`/schema để tạo bảng `games` trước khi deploy Netlify Functions. - Với Netlify, dữ liệu game nên đi qua Functions tới MySQL; browser không nối DB trực tiếp. ## Pre-compaction durable notes (2026-04-18) - Created a new `mysql-client` skill, but MySQL connectivity from this environment failed (`ENOTFOUND` / no DNS reachability), so the workflow pivoted away from MySQL. - The `openclaw-nemo-math-hub` backend was migrated from Netlify-style functions to **Vercel Node.js API routes** under `/api`. - The hub database backend is now **PostgreSQL/Supabase** using `pg` and `DATABASE_URL` / `POSTGRES_URL`. - Added `vercel.json` and N",
+      "recallCount": 1,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 0.4544905841350555,
+      "maxScore": 0.4544905841350555,
+      "firstRecalledAt": "2026-04-18T15:40:43.763Z",
+      "lastRecalledAt": "2026-04-18T15:40:43.763Z",
+      "queryHashes": [
+        "ccc4b7664b26"
+      ],
+      "recallDays": [
+        "2026-04-18"
+      ],
+      "conceptTags": [
+        "mysql-init.sql",
+        "pre-compaction",
+        "mysql-client",
+        "openclaw-nemo-math-hub",
+        "netlify-style",
+        "node.js",
+        "postgresql/supabase",
+        "database-url"
+      ]
+    },
+    "memory:memory/2026-04-18.md:1:10": {
+      "key": "memory:memory/2026-04-18.md:1:10",
+      "path": "memory/2026-04-18.md",
+      "startLine": 1,
+      "endLine": 10,
+      "source": "memory",
+      "snippet": "## Quy trình coding cập nhật (bắt buộc xác nhận trước push) - 2026-04-18 - Workflow mặc định cho yêu cầu lập trình: 1) Sửa code local 2) Deploy local non-production bằng ngrok Tunnel để có public URL test 3) Test xong đầy đủ trên local URL 4) Hỏi lại user xác nhận đồng ý 5) Chỉ khi user xác nhận thì mới commit/push lên GitHub (production) - Quy tắc này đã được cập nhật vào các skill liên quan để tự áp dụng ở các request tiếp theo.",
+      "recallCount": 1,
+      "dailyCount": 0,
+      "groundedCount": 0,
+      "totalScore": 0.5690532654523849,
+      "maxScore": 0.5690532654523849,
+      "firstRecalledAt": "2026-04-19T04:06:07.117Z",
+      "lastRecalledAt": "2026-04-19T04:06:07.117Z",
+      "queryHashes": [
+        "3b4168b58e6d"
+      ],
+      "recallDays": [
+        "2026-04-19"
+      ],
+      "conceptTags": [
+        "non-production",
+        "commit/push",
+        "quy",
+        "trình",
+        "coding",
+        "cập",
+        "nhật",
+        "bắt"
+      ]
+    }
+  }
+}

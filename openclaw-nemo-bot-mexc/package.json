@@ -1,0 +1,21 @@
+{
+  "name": "openclaw-nemo-bot-mexc",
+  "version": "1.0.0",
+  "description": "MEXC Bot for Nemo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "login": "node login.js"
+  },
+  "keywords": [],
+  "author": "Nemo Zero",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "axios": "^1.6.0",
+    "puppeteer": "^21.0.0",
+    "express": "^4.18.0",
+    "dotenv": "^16.0.0"
+  }
+}
