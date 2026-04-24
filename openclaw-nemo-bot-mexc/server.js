@@ -25,7 +25,7 @@ app.get('/api/status', (req, res) => {
   const token = getToken();
   res.json({
     status: 'running',
-    version: '1.0.0',
+    version: '1.0.1',
     authenticated: !!token,
     timestamp: new Date().toISOString()
   });
@@ -241,6 +241,25 @@ app.post('/api/v2/strategy/turnOffMany', async (req, res) => {
   }
 });
 
+// Import strategies from list
+app.post('/api/strategy/import', async (req, res) => {
+  try {
+    const strategies = req.body.strategies || [];
+    if (!Array.isArray(strategies)) {
+      return res.status(400).json({ error: 'strategies must be an array' });
+    }
+
+    const ids = strategies.map(s => s._id).filter(Boolean);
+    res.json({
+      imported: ids.length,
+      ids: ids,
+      message: `Imported ${ids.length} strategy IDs. Use /api/v2/strategy/turnOnMany to activate them.`
+    });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
 // Health check
 app.get('/health', (req, res) => {
   res.json({ ok: true, timestamp: new Date().toISOString() });
@@ -250,12 +269,20 @@ app.get('/health', (req, res) => {
 app.get('/', (req, res) => {
   res.json({
     name: 'openclaw-nemo-bot-mexc',
-    version: '1.0.0',
+    version: '1.0.1',
     endpoints: {
       status: 'GET /api/status',
       token: 'GET /api/token',
       user: 'GET /api/user',
       configs: 'GET /api/configs',
+      strategy: 'GET /api/strategy',
+      createStrategy: 'POST /api/strategy',
+      updateStrategy: 'PUT /api/strategy/:id',
+      deleteStrategy: 'DELETE /api/strategy/:id',
+      deleteMany: 'POST /api/strategy/deleteMany',
+      importStrategies: 'POST /api/strategy/import',
+      turnOnMany: 'POST /api/v2/strategy/turnOnMany',
+      turnOffMany: 'POST /api/v2/strategy/turnOffMany',
       health: 'GET /health'
     },
     note: 'Run "npm run login" to authenticate first'
